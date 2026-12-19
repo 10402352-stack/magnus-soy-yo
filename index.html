@@ -118,7 +118,7 @@
     .podio-elo { display: inline-block; background: rgba(16, 185, 129, 0.15); color: #34d399; font-weight: 800; padding: 5px 12px; border-radius: 8px; }
 
     /* Tabla */
-    .tabla-box { background: var(--card-bg); backdrop-filter: blur(12px); border-radius: 18px; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    .tabla-box { background: var(--card-bg); backdrop-filter: blur(12px); border-radius: 18px; border: 1px solid rgba(255,255,255,0.08); overflow-x: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
     table { width: 100%; border-collapse: collapse; }
     th { background: rgba(11, 14, 20, 0.75); color: #94a3b8; font-size: 0.75em; text-transform: uppercase; letter-spacing: 1.5px; padding: 16px 14px; text-align: center; }
     th:nth-child(2), td:nth-child(2) { text-align: left; }
@@ -169,7 +169,7 @@
     <div class="podio" id="podio-top3"></div>
 
     <!-- =================================================================== -->
-    <!-- ✏️ EDITA AQUÍ LOS NOMBRES, GANADAS, TABLAS Y ELO DE TUS PRIMOS      -->
+    <!-- ✏️ EDITA AQUÍ LOS NOMBRES, GANADAS, TABLAS, PERDIDAS Y ELO          -->
     <!-- =================================================================== -->
     <div class="tabla-box">
       <table>
@@ -179,6 +179,7 @@
             <th>Jugador</th>
             <th>Ganadas</th>
             <th>Tablas</th>
+            <th>Perdidas</th>
             <th>Elo</th>
           </tr>
         </thead>
@@ -190,6 +191,7 @@
             <td class="nombre-jugador">Jonathan Danniel</td>
             <td class="ganadas-jugador">45</td>
             <td class="tablas-jugador">20</td>
+            <td class="perdidas-jugador">0</td>
             <td class="elo-pill">2900</td>
           </tr>
 
@@ -199,6 +201,7 @@
             <td class="nombre-jugador">Franclin Steven</td>
             <td class="ganadas-jugador">33</td>
             <td class="tablas-jugador">31</td>
+            <td class="perdidas-jugador">0</td>
             <td class="elo-pill">2500</td>
           </tr>
 
@@ -208,6 +211,7 @@
             <td class="nombre-jugador">Anderson Vladimir</td>
             <td class="ganadas-jugador">33</td>
             <td class="tablas-jugador">31</td>
+            <td class="perdidas-jugador">0</td>
             <td class="elo-pill">2000</td>
           </tr>
 
@@ -217,6 +221,7 @@
             <td class="nombre-jugador">Ricardo Emanuel</td>
             <td class="ganadas-jugador">1</td>
             <td class="tablas-jugador">2</td>
+            <td class="perdidas-jugador">0</td>
             <td class="elo-pill">100</td>
           </tr>
 
@@ -297,6 +302,7 @@
           nombre: tr.querySelector('.nombre-jugador').innerText.trim(),
           ganadas: tr.querySelector('.ganadas-jugador').innerText.trim(),
           tablas: tr.querySelector('.tablas-jugador').innerText.trim(),
+          perdidas: tr.querySelector('.perdidas-jugador').innerText.trim(),
           elo: parseInt(tr.querySelector('.elo-pill').innerText.trim(), 10) || 0
         };
       });
@@ -331,6 +337,7 @@
             <td><strong>${j.nombre}</strong> <span class="${claseGM}">${rango.sigla}</span></td>
             <td>${j.ganadas}</td>
             <td>${j.tablas}</td>
+            <td>${j.perdidas}</td>
             <td class="elo-pill">${j.elo}</td>
           </tr>`;
       });
